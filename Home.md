@@ -20,7 +20,7 @@
 - [Using the deck](#using-the-deck)
 - [Config files](#config-files)
 - [Command line](#command-line)
-- [Troubleshooting](#troubleshooting)
+- [Troubleshooting](#troubleshooting) (full guide: [[Troubleshooting]])
 - [FAQ](#faq)
 
 ---
@@ -250,23 +250,13 @@ A theme file only needs the values it changes. For example, `themes/amber.toml` 
 
 ## Troubleshooting
 
-**The deck shows its own screen and acts as a numpad.**
-The service isn't running or can't reach the device. Check `journalctl --user -u galleon-deck`. If the log says *permission denied*, the udev rule isn't active: re-run `./install.sh` or replug the keyboard.
+The **[[Troubleshooting]]** page covers each log message, permission errors, config errors, keys, fonts, auto-switching, the wallpaper theme and the app.
 
-**Changes in the app don't appear on the deck.**
-Check that the service is running (`systemctl --user status galleon-deck`). A config error appears on the deck's screen and in the app's banner.
+The most common fixes:
 
-**Numpad keys type arrows or Home/End.**
-NumLock is off. The service turns it on for its virtual keyboard on Hyprland and X11. On other desktops, turn NumLock on.
-
-**A key that launches an app does nothing.**
-The command isn't on the service's `PATH`. The systemd unit adds `~/.local/bin`. Use full paths for anything else, and test the command in a terminal first.
-
-**Auto-switch doesn't react.**
-Check your desktop is supported (see [Auto-switching](#auto-switching)), then check the class regex against the window's real class.
-
-**The app won't start.**
-It needs GTK 4 and libadwaita 1.5 or newer. Run `galleon-deck-config` from a terminal to see the error.
+- **The deck acts as a plain numpad:** the service isn't running or can't reach the device. Check `systemctl --user status galleon-deck` and `journalctl --user -u galleon-deck`.
+- **Numpad keys type arrows:** NumLock is off.
+- **A key that launches an app does nothing:** use the command's full path.
 
 ---
 
