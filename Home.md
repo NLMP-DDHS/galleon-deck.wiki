@@ -107,7 +107,7 @@ rules = [
 
 A profile you pick by hand stays until you focus a window that a rule sends to another profile.
 
-Auto-switching works on **Hyprland, Sway, i3, niri and any X11 session**. It doesn't work on GNOME or KDE Plasma under Wayland, because they don't expose the focused window.
+Auto-switching works on **Hyprland, Sway, i3, niri and any X11 session**. It isn't supported yet on GNOME or KDE Plasma under Wayland ([#3](https://github.com/NLMP-DDHS/galleon-deck/issues/3)).
 
 To find a window's class, run `hyprctl activewindow`, `swaymsg -t get_tree`, or `xprop WM_CLASS`.
 

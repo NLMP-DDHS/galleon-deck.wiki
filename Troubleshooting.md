@@ -72,7 +72,7 @@ If you don't use systemd, the service starts from XDG autostart instead. Run `ga
 | `config: …` | A config file has an error. The deck's screen shows it too. | [Config errors](#config-errors) |
 | `key N: …` | Key N's action failed, for example an unknown key name | [Keys](#keys) |
 | `image …: …` | An image file couldn't be loaded | [Icons, fonts and images](#icons-fonts-and-images) |
-| `auto-switch: this desktop doesn't expose window focus…` | Auto-switching isn't available here | [Auto-switching](#auto-switching) |
+| `auto-switch: no window focus source for this desktop…` | Auto-switching isn't available here | [Auto-switching](#auto-switching) |
 | `window focus (…): …` | Reading the focused window failed | [Auto-switching](#auto-switching) |
 | `wallpaper theme: no wallpaper found` | No wallpaper source was detected | [Wallpaper theme](#wallpaper-theme) |
 | `no page named '…'` | A key points at a page that doesn't exist | [Config errors](#config-errors) |
@@ -208,7 +208,7 @@ Icon search reads the font's glyph names and needs **fontTools** (`python-fontto
 
 ### Nothing happens when I focus a game
 
-1. **Is your desktop supported?** It works on Hyprland, Sway, i3, niri and any X11 session. It **doesn't work on GNOME or KDE Plasma under Wayland**, which don't expose the focused window. The log says so at startup.
+1. **Is your desktop supported?** It works on Hyprland, Sway, i3, niri and any X11 session. It **isn't supported yet on GNOME or KDE Plasma under Wayland** ([#3](https://github.com/NLMP-DDHS/galleon-deck/issues/3)). The log says so at startup.
 2. **Does the regex match?** Find the real class:
 
    | Desktop | Command |
